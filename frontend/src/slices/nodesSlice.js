@@ -37,7 +37,6 @@ export const nodesSlice = createSlice({
       const node = action.payload;
       state.nodes.push(node);
       
-      // Increment nodeID counter for the type
       const type = node.type;
       if (state.nodeIDs[type] === undefined) {
         state.nodeIDs[type] = 0;
@@ -50,7 +49,6 @@ export const nodesSlice = createSlice({
       state.edges = state.edges.filter(e => e.source !== nodeId && e.target !== nodeId);
     },
     onNodesChange: (state, action) => {
-      // We need to apply changes to the draft state
       state.nodes = applyNodeChanges(action.payload, state.nodes);
     },
     onEdgesChange: (state, action) => {
@@ -80,8 +78,6 @@ export const nodesSlice = createSlice({
       })
       .addCase(submitPipeline.fulfilled, (state, action) => {
         state.isSubmitting = false;
-        // The backend returns { num_nodes, num_edges, is_dag }, not the nodes/edges themselves.
-        // We shouldn't overwrite the state with undefined.
       })
       .addCase(submitPipeline.rejected, (state, action) => {
         console.error('Error submitting pipeline:', action.error);

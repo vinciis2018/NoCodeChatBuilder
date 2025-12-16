@@ -1,4 +1,3 @@
-import React from 'react';
 import { BaseEdge, EdgeLabelRenderer, getBezierPath } from 'reactflow';
 import { useDispatch } from 'react-redux';
 import { onEdgesChange } from '../../slices/nodesSlice';
@@ -25,7 +24,6 @@ export const ButtonEdge = ({
   });
 
   const onEdgeClick = () => {
-     // Dispatching a removal change for this specific edge
      dispatch(onEdgesChange([{ id, type: 'remove' }]));
   };
 
@@ -38,8 +36,6 @@ export const ButtonEdge = ({
             position: 'absolute',
             transform: `translate(-50%, -50%) translate(${labelX}px,${labelY}px)`,
             fontSize: 12,
-            // everything inside EdgeLabelRenderer has no pointer events by default
-            // if you have an interactable element, set pointer-events: all
             pointerEvents: 'all',
           }}
           className="nodrag nopan"

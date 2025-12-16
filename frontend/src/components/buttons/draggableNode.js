@@ -1,5 +1,3 @@
-// draggableNode.js
-
 import { nodeConfig } from "../../constants/helperConstants";
 
 export const DraggableNode = ({ type, label }) => {

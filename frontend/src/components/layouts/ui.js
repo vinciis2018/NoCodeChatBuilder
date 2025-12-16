@@ -1,6 +1,3 @@
-// ui.js
-// Displays the drag-and-drop UI
-// --------------------------------------------------
 
 import { useState, useRef, useCallback } from 'react';
 import ReactFlow, { Controls, Background, MiniMap } from 'reactflow';
@@ -15,7 +12,6 @@ import { nodeConfig } from '../../constants/helperConstants';
 const gridSize = 20;
 const proOptions = { hideAttribution: true };
 
-// All types map to BaseNode, which handles inner content
 const nodeTypes = {
   customInput: BaseNode,
   llm: BaseNode,
@@ -45,7 +41,7 @@ export const PipelineUI = () => {
       const config = nodeConfig[type] || {};
       let nodeData = {
         id: nodeID,
-        type: type, // Pass specific type to data
+        type: type,
         label: config.label || type,
         className: config.className || '',
         inputs: config.inputs || [],
@@ -65,7 +61,6 @@ export const PipelineUI = () => {
             const appData = JSON.parse(event.dataTransfer.getData('application/reactflow'));
             const type = appData?.nodeType;
       
-            // check if the dropped element is valid
             if (typeof type === 'undefined' || !type) {
               return;
             }

@@ -1,5 +1,4 @@
 
-// Configuration for each node type (handles, labels, etc.)
 export const nodeConfig = {
     customInput: {
         label: 'Input',

@@ -7,7 +7,6 @@ export const PipelineToolbar = () => {
 
     return (
         <div className='p-5 flex items-center gap-4'>
-            {/* Tabs */}
             <div className="flex gap-2 border-r pr-4">
                 {['basic', 'advance'].map((tab) => (
                     <button
@@ -27,7 +26,6 @@ export const PipelineToolbar = () => {
                 ))}
             </div>
 
-            {/* Draggable Nodes Grid */}
             <div className='flex flex-wrap items-start justify-start gap-4'>
                 {Object.keys(nodeConfig)
                     .filter(key => (nodeConfig[key].type || 'basic') === activeTab)

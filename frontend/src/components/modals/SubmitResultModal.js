@@ -8,7 +8,6 @@ export const SubmitResultModal = ({ isOpen, onClose, result }) => {
         <div className="relative w-full max-w-md">
             <div className="relative bg-white rounded-2xl shadow-2xl overflow-hidden transform transition-all scale-100">
                 
-                {/* Decorative Header Background */}
                 <div className="h-2 bg-gradient-to-r from-baby_pink-500 to-icy_blue-500"></div>
 
                 <div className="p-6">

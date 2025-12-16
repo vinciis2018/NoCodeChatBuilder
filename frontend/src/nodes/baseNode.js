@@ -1,7 +1,7 @@
 import { Handle, Position, useUpdateNodeInternals } from "reactflow";
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
-import { onNodesChange, removeNode } from "../slices/nodesSlice";
+import { removeNode } from "../slices/nodesSlice";
 import { Input } from "../components/nodeElements/input";
 import { LLM } from "../components/nodeElements/llm";
 import { Output } from "../components/nodeElements/output";
@@ -27,17 +27,13 @@ const nodeContentMapping = {
 export const BaseNode = ({ id, data, type }) => {
   const dispatch = useDispatch();
   const updateNodeInternals = useUpdateNodeInternals();
-  // Use 'type' prop from React Flow, or fallback to 'data.type' if needed
   const nodeType = type || data?.type;
   
-  // Resolve content component
   const ContentComponent = nodeContentMapping[nodeType] || (() => <span>Unknown Node Type: {nodeType}</span>);
 
-  // Extract handles configuration from data
   const inputs = data?.inputs || [];
   const outputs = data?.outputs || [];
 
-  // Generate a key based on handle IDs to detect changes
   const handlesKey = [...inputs, ...outputs].map(h => h.id).join(',');
 
   useEffect(() => {
@@ -52,7 +48,6 @@ export const BaseNode = ({ id, data, type }) => {
 
   return (
     <div className={`rounded-xl border shadow-sm w-node h-auto min-h-node p-3 relative hover:shadow-md transition-all ${data?.className || 'bg-white border-gray-200'}`}>
-      {/* Dynamic Input Handles */}
       {inputs.map((input, index) => (
          <Handle 
             key={input.id}
@@ -82,7 +77,6 @@ export const BaseNode = ({ id, data, type }) => {
         <ContentComponent id={id} data={data} />
       </div>
 
-      {/* Dynamic Output Handles */}
       {outputs.map((output) => (
          <Handle 
             key={output.id}
